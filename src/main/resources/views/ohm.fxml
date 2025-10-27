@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.calculations.window.Ohm">
+
+    <!-- Заголовок -->
+    <top>
+        <Label text="Калькулятор по закону Ома"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-padding: 15;"/>
+    </top>
+
+    <!-- Центральная часть -->
+    <center>
+        <VBox spacing="15" alignment="CENTER" style="-fx-padding: 20;">
+
+            <!-- Выбор режима -->
+            <HBox spacing="15" alignment="CENTER">
+                <Label text="Что вычислить:"/>
+                <RadioButton fx:id="uRadio" text="Напряжение (V)" toggleGroup="$group" onAction="#onModeChanged"/>
+                <RadioButton fx:id="iRadio" text="Сила тока (I)" toggleGroup="$group" onAction="#onModeChanged"/>
+                <RadioButton fx:id="rRadio" text="Сопротивление (R)" toggleGroup="$group" onAction="#onModeChanged"/>
+            </HBox>
+
+            <!-- Поля ввода -->
+            <GridPane hgap="15" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Напряжение (V):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="voltageField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Сила тока (I):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="currentField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Сопротивление (R):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="resistanceField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <!-- Результат -->
+            <Label fx:id="resultLabel"
+                   style="-fx-font-size: 16px; -fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+
+            <!-- Ошибка -->
+            <Label fx:id="errorLabel"
+                   style="-fx-text-fill: red; -fx-font-size: 14px;"/>
+
+            <!-- Кнопки -->
+            <HBox spacing="15" alignment="CENTER">
+                <Button text="Рассчитать" onAction="#handleCalculate"/>
+                <Button text="Очистить" onAction="#handleClear"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

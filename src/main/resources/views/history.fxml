@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.calculations.window.History"
+      spacing="10">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <Label text="История операций" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+
+    <!-- Фильтры -->
+    <HBox spacing="10">
+        <Label text="Тип калькулятора:"/>
+        <ComboBox fx:id="calculatorTypeComboBox"/>
+        <Button text="Применить фильтр" onAction="#applyFilter"/>
+    </HBox>
+
+    <!-- Таблица истории -->
+    <TableView fx:id="historyTable" prefHeight="400" prefWidth="700">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colUsername" text="Пользователь" prefWidth="120"/>
+            <TableColumn fx:id="colCalculator" text="Калькулятор" prefWidth="150"/>
+            <TableColumn fx:id="colInput" text="Входные данные" prefWidth="200"/>
+            <TableColumn fx:id="colResult" text="Результат" prefWidth="150"/>
+            <TableColumn fx:id="colDate" text="Дата" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+</VBox>
