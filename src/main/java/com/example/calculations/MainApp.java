@@ -15,7 +15,7 @@ import java.sql.SQLException;
 
 public class MainApp extends Application {
     private static Stage primaryStage;
-    protected static final MysqlxDatatypes.Scalar.String mysqlUrl = "jdbc:mysql://localhost:3306/calculations";
+    protected static final String mysqlUrl = "jdbc:mysql://localhost:3306/calculations";
     protected static Connection conn;
 
     static {
@@ -51,7 +51,7 @@ public class MainApp extends Application {
             """;
             conn.createStatement().executeUpdate(createUsersTableSQL);
 
-            MysqlxDatatypes.Scalar.String createHistoryTableSQL = """
+            String createHistoryTableSQL = """
                 CREATE TABLE IF NOT EXISTS history (
                     id INT PRIMARY KEY AUTO_INCREMENT,
                     calculator VARCHAR(50) NOT NULL,
